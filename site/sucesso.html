@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pedido recebido | Cinco Elos 3D</title>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <main class="retorno">
+    <h1 id="titulo">Pedido recebido!</h1>
+    <p id="texto"></p>
+    <a class="btn-principal" href="index.html#catalogo">Voltar à loja</a>
+    <p class="retorno-zap"><a id="zap" href="#" target="_blank" rel="noopener">Falar com a loja no WhatsApp</a></p>
+  </main>
+  <script src="produtos.js"></script>
+  <script>
+    const q = new URLSearchParams(location.search);
+    const status = q.get("status") || q.get("collection_status");
+    try { localStorage.removeItem("carrinho"); } catch (e) {}
+    if (status === "approved") {
+      document.getElementById("titulo").textContent = "Pagamento aprovado!";
+      document.getElementById("texto").textContent = "Obrigado pela compra. Em breve entraremos em contato pelo WhatsApp para combinar a entrega.";
+    } else {
+      document.getElementById("titulo").textContent = "Aguardando pagamento";
+      document.getElementById("texto").textContent = "Seu pedido foi registrado. Assim que o Pix ou boleto for confirmado, entraremos em contato pelo WhatsApp.";
+    }
+    document.getElementById("zap").href = "https://wa.me/" + LOJA.whatsapp;
+  </script>
+</body>
+</html>

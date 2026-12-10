@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cinco Elos 3D | Itens decorativos para aquários</title>
+  <meta name="description" content="Corais, polvos, sereias, piratas e outros enfeites 3D para deixar seu aquário ainda mais especial.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+ 
+  <header class="topo">
+    <a href="#inicio" class="marca" id="marca">Cinco Elos 3D</a>
+    <button class="btn-carrinho" id="abrirCarrinho" aria-label="Abrir carrinho">
+      Carrinho <span class="contador" id="contador">0</span>
+    </button>
+  </header>
+
+ 
+  <section class="hero" id="inicio">
+    <div class="hero-texto">
+      <h1>Deixe seu aquário ainda mais especial</h1>
+      <p>Enfeites impressos em 3D e pintados à mão: corais, polvos, sereias, piratas e muito mais.</p>
+      <a href="#catalogo" class="btn-principal">Ver produtos</a>
+    </div>
+    <img class="hero-img" src="imagens/capa.jpg" alt="Catálogo Cinco Elos 3D: itens decorativos para aquários">
+  </section>
+
+ 
+  <main class="catalogo" id="catalogo">
+    <div class="filtros" id="filtros" role="tablist" aria-label="Categorias"></div>
+    <div class="grade" id="grade"></div>
+  </main>
+
+ 
+  <footer class="rodape">
+    <p id="rodapeTexto"></p>
+    <a id="linkInsta" href="#" target="_blank" rel="noopener" hidden>Instagram</a>
+  </footer>
+
+
+  <div class="fundo" id="fundo" hidden></div>
+  <aside class="gaveta" id="gaveta" aria-hidden="true" aria-label="Carrinho">
+    <div class="gaveta-topo">
+      <h2>Seu pedido</h2>
+      <button class="fechar" id="fecharCarrinho" aria-label="Fechar carrinho">&times;</button>
+    </div>
+    <ul class="itens" id="itens"></ul>
+    <form class="gaveta-base" id="formPedido" novalidate>
+      <fieldset class="dados">
+        <legend>Seus dados</legend>
+        <label>Nome<input id="cNome" autocomplete="name" required></label>
+        <label>WhatsApp (com DDD)<input id="cZap" type="tel" inputmode="tel" autocomplete="tel" required></label>
+        <label>E-mail (opcional)<input id="cEmail" type="email" autocomplete="email"></label>
+        <div class="opcoes">
+          <label><input type="radio" name="entrega" value="retirada" checked> Retirada</label>
+          <label><input type="radio" name="entrega" value="entrega"> Entrega</label>
+        </div>
+        <label id="boxEndereco" hidden>Endereço de entrega<textarea id="cEndereco" rows="2" autocomplete="street-address"></textarea></label>
+        <label>Observações (opcional)<textarea id="cObs" rows="2"></textarea></label>
+      </fieldset>
+      <div class="total"><span>Subtotal</span><strong id="subtotal">R$ 0,00</strong></div>
+      <div class="total" id="linhaFrete" hidden><span>Frete</span><strong id="valorFrete"></strong></div>
+      <div class="total total-final"><span>Total</span><strong id="total">R$ 0,00</strong></div>
+      <p class="erro" id="erro" role="alert" hidden></p>
+      <button type="button" class="btn-zap" id="enviar">Enviar pedido pelo WhatsApp</button>
+      <button type="button" class="btn-limpar" id="limpar">Esvaziar carrinho</button>
+    </form>
+  </aside>
+
+  <script src="produtos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

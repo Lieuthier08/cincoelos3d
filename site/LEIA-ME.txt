@@ -1,0 +1,25 @@
+COMO COLOCAR OS PAGAMENTOS PARA FUNCIONAR
+=========================================
+
+1) CONTA NO MERCADO PAGO (onde o dinheiro cai)
+   - Crie/entre na conta em mercadopago.com.br (conta de vendedor, com CPF/CNPJ e conta bancária vinculada).
+   - Acesse "Seu negócio" > "Configurações" > "Credenciais" (ou mercadopago.com.br/developers > Suas integrações).
+   - Crie uma aplicação (tipo: Checkout Pro) e copie o ACCESS TOKEN de PRODUÇÃO (começa com APP_USR-).
+   - Para testar sem cobrar de verdade, use primeiro o token de TESTE.
+   - O dinheiro das vendas fica na sua conta Mercado Pago e você transfere para o banco quando quiser.
+
+2) HOSPEDAGEM COM SERVIDOR (Netlify, gratuito)
+   - Arrastar a pasta no site NÃO funciona para pagamentos. Envie a pasta para um repositório no GitHub
+     e, no Netlify, use "Add new site" > "Import from Git" (ou use o Netlify CLI).
+   - No Netlify: Site configuration > Environment variables, crie:
+         MP_ACCESS_TOKEN = (o token que você copiou)
+         SITE_URL        = https://seu-site.netlify.app   (o endereço final do site, sem barra no fim)
+   - Faça um novo deploy depois de criar as variáveis.
+
+3) NUNCA coloque o Access Token dentro de index.html, app.js ou produtos.js. Ele só vai nas variáveis do Netlify.
+
+4) TESTE: faça um pedido pequeno no site, pague e confira a venda no painel do Mercado Pago.
+   Os dados do cliente (nome, WhatsApp, endereço) aparecem nos detalhes da venda.
+
+OBSERVAÇÃO: abrindo o index.html direto no computador, o botão de pagamento não funciona
+(precisa estar no Netlify). O botão do WhatsApp funciona em qualquer lugar.
